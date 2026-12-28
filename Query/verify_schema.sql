@@ -1,19 +1,12 @@
 /* ============================================================================
    EventPro - Sprint 1 (S1-T5)
    File:        verify_schema.sql
-   Database:    EventProDB (SQL Server)
-   Description: Verifies every UNIQUE, CHECK, DEFAULT, and FOREIGN KEY
-                constraint with ONE valid and ONE invalid test row each.
-                All valid test rows run inside a transaction and are rolled
-                back at the end so EventProDB remains clean.
-   Prerequisite: Run schema.sql and seed_data.sql first.
+   Database:    EventProDB .
    ============================================================================ */
 
 USE EventProDB;
 GO
 
-SET NOCOUNT ON;
-GO
 
 PRINT '=== EventProDB Constraint Verification ===';
 PRINT '';
@@ -190,12 +183,9 @@ BEGIN CATCH
     PRINT '[PASS] VendorBooking.VendorID invalid (99999) rejected: ' + ERROR_MESSAGE();
 END CATCH;
 
-/* Roll back valid test rows so EventProDB keeps only clean seed data. */
 ROLLBACK TRANSACTION;
 GO
 
-/* Note: Failed inserts can advance IDENTITY counters in SQL Server; that is
-   normal SQL Server behavior and does not affect foreign keys or row counts. */
 PRINT '';
 PRINT '=== Verification Complete (test inserts rolled back) ===';
 GO

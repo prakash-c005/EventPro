@@ -7,10 +7,7 @@
                 Section 3.3 of the EventPro Case Study specification.
    ============================================================================ */
 
-IF DB_ID(N'EventProDB') IS NULL
-BEGIN
-    CREATE DATABASE EventProDB;
-END
+CREATE DATABASE EventProDB;
 GO
 
 USE EventProDB;

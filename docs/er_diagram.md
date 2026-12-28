@@ -74,4 +74,3 @@ erDiagram
 - `Ticket.Price >= 0` and `VendorBooking.Cost >= 0` are enforced via `CHECK`.
 - `Event.TicketsSold` defaults to `0` (`CHECK >= 0`) and `Event.Status` defaults to `'Scheduled'`.
 - `Event.TicketsSold <= Venue.Capacity` and vendor same-day double-booking prevention are enforced in the domain/service layers (Sprint 2–4).
-- Tip: GitHub and VS Code Markdown Preview render Mermaid diagrams automatically. If your trainer asks for a PNG/PDF export, paste the Mermaid block into `mermaid.live` or recreate it in SSMS Database Diagrams / draw.io.
