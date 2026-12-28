@@ -1,10 +1,7 @@
 /* ============================================================================
    EventPro - Sprint 1 (S1-T3)
    File:        schema.sql
-   Database:    EventProDB (SQL Server)
-   Description: Creates EventProDB and all 6 normalized tables with primary keys,
-                foreign keys, UNIQUE, CHECK, and DEFAULT constraints matching
-                Section 3.3 of the EventPro Case Study specification.
+   Database:    EventProDB 
    ============================================================================ */
 
 CREATE DATABASE EventProDB;
@@ -13,8 +10,6 @@ GO
 USE EventProDB;
 GO
 
-/* Drop existing tables in reverse foreign-key dependency order so this script
-   can be re-run cleanly during development and Sprint 1 review. */
 DROP TABLE IF EXISTS dbo.VendorBooking;
 DROP TABLE IF EXISTS dbo.Ticket;
 DROP TABLE IF EXISTS dbo.Event;
@@ -23,7 +18,6 @@ DROP TABLE IF EXISTS dbo.Vendor;
 DROP TABLE IF EXISTS dbo.Venue;
 GO
 
-/* 1. Venue table */
 CREATE TABLE dbo.Venue (
     VenueID    INT IDENTITY(1,1) NOT NULL,
     VenueName  NVARCHAR(100)     NOT NULL,
@@ -34,7 +28,6 @@ CREATE TABLE dbo.Venue (
 );
 GO
 
-/* 2. Event table */
 CREATE TABLE dbo.Event (
     EventID      INT IDENTITY(1,1) NOT NULL,
     EventName    NVARCHAR(150)     NOT NULL,
@@ -48,7 +41,6 @@ CREATE TABLE dbo.Event (
 );
 GO
 
-/* 3. Attendee table */
 CREATE TABLE dbo.Attendee (
     AttendeeID  INT IDENTITY(1,1) NOT NULL,
     FirstName   NVARCHAR(50)      NOT NULL,
@@ -59,7 +51,6 @@ CREATE TABLE dbo.Attendee (
 );
 GO
 
-/* 4. Ticket table */
 CREATE TABLE dbo.Ticket (
     TicketID      INT IDENTITY(1,1) NOT NULL,
     EventID       INT               NOT NULL,
@@ -83,9 +74,7 @@ CREATE TABLE dbo.Vendor (
 );
 GO
 
-/* 6. VendorBooking table
-   Note: CK_VendorBooking_Cost enforces Section 4.1's non-negative cost rule
-   at the database layer as well. */
+/* 6. VendorBooking table */
 CREATE TABLE dbo.VendorBooking (
     BookingID    INT IDENTITY(1,1) NOT NULL,
     EventID      INT               NOT NULL,
@@ -97,13 +86,4 @@ CREATE TABLE dbo.VendorBooking (
     CONSTRAINT FK_VendorBooking_Vendor FOREIGN KEY (VendorID) REFERENCES dbo.Vendor (VendorID),
     CONSTRAINT CK_VendorBooking_Cost CHECK (Cost >= 0)
 );
-GO
-
-/* Helpful quick-check output confirming all 6 tables exist. */
-SELECT
-    TABLE_SCHEMA,
-    TABLE_NAME
-FROM INFORMATION_SCHEMA.TABLES
-WHERE TABLE_TYPE = 'BASE TABLE'
-ORDER BY TABLE_NAME;
 GO

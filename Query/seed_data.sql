@@ -7,9 +7,6 @@
 USE EventProDB;
 GO
 
-SET NOCOUNT ON;
-GO
-
 INSERT INTO dbo.Venue (VenueName, City, Capacity) VALUES
     (N'Grand Symphony Hall', N'Chennai', 25),
     (N'Skyline Convention Center', N'Bengaluru', 120),
